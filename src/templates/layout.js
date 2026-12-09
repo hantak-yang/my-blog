@@ -1,4 +1,4 @@
-import { SITE, url } from '../config.js';
+import { SITE, url, absoluteUrl } from '../config.js';
 import { escapeHtml, escapeAttr } from '../lib/escape.js';
 
 // <head>에 인라인으로 넣어 CSS보다 먼저 테마를 적용한다(깜박임 방지).
@@ -25,6 +25,9 @@ export function layout({ title, description, path, content, ogType = 'website' }
 <meta property="og:description" content="${escapeAttr(desc)}">
 <meta property="og:type" content="${escapeAttr(ogType)}">
 <meta property="og:site_name" content="${escapeAttr(SITE.title)}">
+<meta property="og:url" content="${escapeAttr(absoluteUrl(path))}">
+<link rel="canonical" href="${escapeAttr(absoluteUrl(path))}">
+<link rel="alternate" type="application/rss+xml" title="${escapeAttr(SITE.title)}" href="${url('/feed.xml')}">
 <script>${THEME_BOOT}</script>
 <link rel="stylesheet" href="${url('/css/tokens.css')}">
 <link rel="stylesheet" href="${url('/css/base.css')}">
@@ -47,7 +50,7 @@ export function layout({ title, description, path, content, ogType = 'website' }
 ${content}
 </main>
 <footer class="site-footer">
-  <p>© ${new Date().getFullYear()} ${escapeHtml(SITE.author)}</p>
+  <p>© ${new Date().getFullYear()} ${escapeHtml(SITE.author)} · <a href="${url('/feed.xml')}">RSS</a></p>
 </footer>
 </body>
 </html>

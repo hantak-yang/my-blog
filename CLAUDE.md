@@ -44,7 +44,7 @@ my-blog/
 ├── src/
 │   ├── build.js            # 빌드 진입점
 │   ├── dev.js              # 감시 + node:http 정적 서버
-│   ├── config.js           # 사이트 제목·설명·BASE_PATH 등 전역 설정
+│   ├── config.js           # 사이트 제목·설명·BASE_PATH·SITE_URL 등 전역 설정
 │   ├── lib/
 │   │   ├── markdown.js     # marked를 감싸는 유일한 모듈 (5절)
 │   │   ├── frontmatter.js  # 머리말 파싱
@@ -55,6 +55,7 @@ my-blog/
 │       ├── post.js
 │       ├── index.js        # 글 목록, 404
 │       ├── tag.js          # 태그별 목록
+│       ├── feed.js         # RSS(feed.xml), sitemap.xml
 │       └── partials.js     # 글 목록·태그·메타 등 공통 조각
 ├── static/                 # dist/에 그대로 복사
 │   ├── css/

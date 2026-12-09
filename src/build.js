@@ -7,6 +7,7 @@ import { slugFromFileName, slugify, readingMinutes } from './lib/utils.js';
 import { indexPage, notFoundPage } from './templates/index.js';
 import { postPage, staticPage } from './templates/post.js';
 import { tagPage } from './templates/tag.js';
+import { rssFeed, sitemap } from './templates/feed.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
@@ -29,6 +30,10 @@ function writePage(urlPath, html) {
     : path.join(OUT_DIR, urlPath, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
+}
+
+function writeFile(relativePath, content) {
+  fs.writeFileSync(path.join(OUT_DIR, relativePath), content);
 }
 
 function loadPosts() {
@@ -91,6 +96,14 @@ export function build() {
   for (const page of pages) writePage(page.path, staticPage(page));
   const tags = groupByTag(posts);
   for (const [key, { name, posts: tagged }] of tags) writePage(`/tags/${key}/`, tagPage(name, tagged));
+
+  writeFile('feed.xml', rssFeed(posts));
+  writeFile('sitemap.xml', sitemap([
+    { path: '/', date: posts[0]?.date },
+    ...pages.map((page) => ({ path: page.path })),
+    ...posts.map((post) => ({ path: post.path, date: post.date })),
+    ...[...tags.keys()].map((key) => ({ path: `/tags/${key}/` })),
+  ]));
 
   const ms = Math.round(performance.now() - started);
   console.log(`빌드 완료: 글 ${posts.length}개, 페이지 ${pages.length}개, 태그 ${tags.size}개 (${ms}ms) → dist/`);

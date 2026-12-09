@@ -42,6 +42,12 @@ figure {
   margin-block: 0 var(--space-4);
 }
 
+/* 중첩 목록은 바깥 항목에 붙여서 목록 중간에 큰 틈이 생기지 않게 한다. */
+li > ul,
+li > ol {
+  margin-block: 0;
+}
+
 a {
   color: var(--color-accent);
   text-underline-offset: 0.2em;

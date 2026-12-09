@@ -30,3 +30,11 @@ export function readingMinutes(html) {
   const text = html.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
   return Math.max(1, Math.round(text.length / CHARS_PER_MINUTE));
 }
+
+// YYYY-MM-DD를 RSS가 요구하는 RFC 822 형식("Wed, 09 Dec 2026 00:00:00 GMT")으로 바꾼다.
+// 그날 자정(해당 시간대 기준)을 UTC로 환산한다.
+export function toRfc822(isoDate, timezoneOffset = '+00:00') {
+  const date = new Date(`${isoDate}T00:00:00${timezoneOffset}`);
+  if (Number.isNaN(date.getTime())) throw new Error(`날짜를 읽을 수 없습니다: "${isoDate}"`);
+  return date.toUTCString();
+}
