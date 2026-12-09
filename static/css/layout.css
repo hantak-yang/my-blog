@@ -1,0 +1,201 @@
+/* 레이아웃. 모바일 기준으로 쓰고 넓은 화면은 min-width로 덧붙인다(40rem, 64rem). */
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  top: calc(-1 * var(--space-6));
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  padding-inline: var(--gutter);
+}
+
+.site-header__inner,
+.site-main,
+.site-footer {
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+.site-header__title {
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--color-text);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-text);
+}
+
+/* JS가 꺼져 있으면 토글을 숨긴다(운영체제 설정만 따른다). */
+.no-js .theme-toggle {
+  display: none;
+}
+
+.site-main {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.site-footer {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* 목록 페이지 */
+.intro {
+  margin-block-end: var(--space-5);
+}
+
+.intro__title {
+  margin-block-start: 0;
+}
+
+.intro__desc {
+  color: var(--color-text-muted);
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list__item + .post-list__item {
+  margin-block-start: var(--space-5);
+}
+
+.post-list__title {
+  margin-block: 0 var(--space-1);
+  font-size: 1.25rem;
+}
+
+.post-list__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.post-list__title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.post-list__desc {
+  margin-block: var(--space-2);
+}
+
+.post-meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: var(--font-size-small);
+}
+
+.tag {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.tag:hover {
+  color: var(--color-accent);
+}
+
+/* 글 페이지 */
+.post__header {
+  margin-block-end: var(--space-5);
+}
+
+.post__title {
+  margin-block: 0 var(--space-2);
+}
+
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+@media (min-width: 40rem) {
+  .site-header__inner {
+    padding-block: var(--space-3);
+  }
+
+  .post-list__title {
+    font-size: 1.375rem;
+  }
+}
